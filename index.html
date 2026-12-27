@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Empire, le QG</title>
+<meta name="claude:search" content="Le QG de la série de jeux Empire : un menu façon console avec neuf grandes pochettes (Empire, une seule vie avec les huit mondes dedans, puis Bancaire, Fast-Food, Clandestin, Platine, MMA, Sape, Mécanique, Nocturne) à faire défiler et à lancer. On y voit la fortune totale, les succès, l’arbre de famille formé par les parties en cours et leurs nouvelles. Les huit jeux de gestion et de simulation de vie sont dedans, reliés entre eux, avec un code pour déplacer toutes ses parties.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a20">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Empire">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+@property --a{syntax:'<color>';inherits:true;initial-value:#0f2a20}@property --b{syntax:'<color>';inherits:true;initial-value:#d8b45a}
+:root{color-scheme:dark;--sh:#0f2a20}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sh);transition:background .4s}
+body{color:#fff;font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit}h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+#qg{--a:#0f2a20;--b:#d8b45a;position:fixed;inset:0;overflow:hidden auto;display:flex;flex-direction:column;background:var(--a);transition:--a .4s,--b .4s;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(env(safe-area-inset-bottom,0px) + 14px)}
+h1,h2{font:italic 800 34px/1 'Barlow Condensed',sans-serif}h3{font:600 17px/1.3 Barlow,sans-serif;margin:22px 0 10px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="qg">
+<style>
+.hd{display:flex;gap:18px;align-items:flex-start;padding:0 20px}.hd h1{flex:1;font-size:30px}.hd div{text-align:right;line-height:1.15}.hd b{display:block;font:italic 800 24px/1 'Barlow Condensed',sans-serif;color:var(--b);white-space:nowrap}.hd span{font-size:13px;opacity:.85}
+nav{display:flex;gap:6px;padding:14px 20px 0}nav button{flex:1;max-width:160px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);font-weight:600;cursor:pointer}nav button[aria-current=true]{background:#fff;color:#17131c}
+</style>
+<header class="hd"><h1>Empire</h1><div id="suc"></div><div id="tot"></div></header>
+<nav aria-label="Menu"><button data-v="jeux">Jeux</button><button data-v="famille">Famille</button><button data-v="parties">Parties</button></nav>
+<style>
+#v-jeux{flex:1;display:flex;flex-direction:column;justify-content:center}
+#rail{position:relative;display:flex;align-items:center;gap:16px;overflow:auto hidden;scroll-snap-type:x mandatory;padding:22px calc(50% - var(--w)/2) 34px;--w:min(66vw,42vh,340px);scrollbar-width:none}#rail::-webkit-scrollbar{display:none}
+.pc{position:relative;flex:none;width:var(--w);aspect-ratio:1;padding:0;border:0;border-radius:26px;overflow:hidden;scroll-snap-align:center;cursor:pointer;transform:scale(.82);opacity:.55;transition:transform .3s,opacity .3s,box-shadow .3s;background:#0003}.pc img{width:100%;height:100%;display:block;object-fit:cover}.pc.on{transform:none;opacity:1;box-shadow:0 0 0 4px var(--b),0 24px 50px -18px #000a}
+.vv{position:absolute;left:12px;bottom:12px;background:#fff;color:#17131c;font-weight:600;font-size:13px;border-radius:8px;padding:2px 9px}
+#fi{width:100%;max-width:560px;margin:0 auto;padding:4px 24px 0}#fi h2{font-size:42px;text-align:center;text-wrap:balance}#fi>p{text-align:center;margin-top:8px;opacity:.92}
+.po{display:flex;gap:14px;align-items:center;margin-top:14px}.po b,.po span{display:block}.po div>span{opacity:.88}
+.famim{border-radius:16px;flex:none;display:inline-grid;place-items:center}.fami{background:var(--c);font-weight:700}
+dl{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:12px}dt{font-size:13px;opacity:.82}dd{font-weight:700;font-size:18px;line-height:1.2}
+.go{display:block;width:100%;min-height:58px;margin-top:18px;border:0;border-radius:16px;background:var(--b);color:#17131c;font:italic 800 25px/1 'Barlow Condensed',sans-serif;cursor:pointer}.go:active{transform:scale(.98)}
+</style>
+<main id="v-jeux"><div id="rail"></div><section id="fi" aria-live="polite"></section></main>
+<style>
+.pg{width:100%;max-width:760px;margin:0 auto;padding:24px 20px}.pg>p{margin-top:8px;opacity:.92;max-width:60ch}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.me{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border:0;border-radius:18px;background:color-mix(in srgb,var(--a),#000 28%);padding:16px 10px;cursor:pointer;line-height:1.25}.me b{margin-top:8px}.me>span:last-child{font-size:14px;opacity:.88}.me.vide{background:transparent;box-shadow:inset 0 0 0 2px #ffffff3d}.ro{width:64px;height:64px;border-radius:16px;background:#ffffff1f}
+.nw{list-style:none;display:grid;gap:14px}.nw li{display:flex;gap:12px}.nw small{display:block;opacity:.8;font-size:13.5px}
+</style>
+<main id="v-famille" class="pg" hidden></main>
+<style>
+#code{width:100%;height:110px;margin-top:14px;border-radius:14px;border:2px solid #ffffff4d;background:#0003;padding:12px;font-size:16px;resize:none}.bt{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}.bt button{min-height:54px;border:0;border-radius:14px;font-weight:700;background:#fff;color:#17131c;cursor:pointer}.bt button+button{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+</style>
+<main id="v-parties" class="pg" hidden><h2>Déplacer tes parties</h2><p>Tes parties se sauvegardent toutes seules. Ce code sert à les emmener ailleurs : du site GitHub à Claude, ou d’un téléphone à l’autre. Il contient les huit jeux d’un coup. Le grand Empire a son propre code, dans son onglet Plus.</p><p>Le code d’une seule partie, copié dans un des jeux, marche aussi. Aucune partie n’est écrasée : si tu as la même des deux côtés, la plus récente gagne.</p><textarea id="code" aria-label="Code de tes parties" placeholder="Colle un code ici" spellcheck="false" autocapitalize="off"></textarea><div class="bt"><button id="cop">Copier toutes mes parties</button><button id="col">Récupérer ce code</button></div></main>
+</div>
+<style>
+#jeu{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.bar{flex:none;display:flex;align-items:center;gap:10px;height:44px;padding:0 6px}.bar button{min-height:44px;border:0;background:transparent;font-weight:700;padding:0 14px 0 8px;cursor:pointer;display:flex;align-items:center;gap:6px}#jn{font-size:14px;opacity:.85;margin-left:auto;padding-right:10px}
+#cadre{flex:1;position:relative}#cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0000}#att{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#17131ce6;font:italic 800 28px 'Barlow Condensed',sans-serif}
+#toast{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);max-width:520px;margin:auto;background:#fff;color:#17131c;border-radius:14px;padding:13px 16px;font-weight:600;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none}#toast.on{opacity:1;transform:none}
+</style>
+<div id="jeu" hidden><div class="bar"><button id="bk"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>QG</button><span id="jn"></span></div><div id="cadre"></div><div id="att" hidden>On range la partie…</div></div>
+<div id="toast" role="status"></div>
+<script src="famille-textes.js?v=202612270315"></script>
+<script src="famille.js?v=202612270315"></script>
+<script src="qg.js?v=202612270315"></script>
+</body>
+</html>
