@@ -1,5 +1,5 @@
 'use strict';
-// ===================== LE QG : lancer les neuf Empire, voir la famille, déplacer ses parties =====================
+// ===================== LE QG : lancer les dix Empire, voir la famille, déplacer ses parties =====================
 const GH = /github\.io$/.test(location.hostname);   // sur GitHub, chaque jeu a son dépôt ; dans Claude, tout est dans la même page
 const JEUX = [
   {k: 'ban', n: 'Bancaire', d: 'Du guichet au conseil d’administration… ou à la case prison.', gh: 'Empire-Bancaire', a: '#0f2a20', b: '#d8b45a', i: '#ffffff'},
@@ -10,10 +10,11 @@ const JEUX = [
   {k: 'sap', n: 'Sape', d: 'Du cintre à la grande enseigne.', gh: 'Empire-Sape', a: '#9c1249', b: '#ffcf3f', i: '#ffffff'},
   {k: 'mec', n: 'Mécanique', d: 'Un box, une ampoule, et tout le quartier au téléphone.', gh: 'Empire-M-canique', a: '#07525b', b: '#ffcb2e', i: '#ffffff'},
   {k: 'noc', n: 'Nocturne', d: 'Commence devant douze personnes, finis face à la mer avec cinq mille autres.', gh: 'Empire-Nocturne', a: '#2c1f8a', b: '#d6f02f', i: '#ffffff'},
-  {k: 'agr', n: 'Agricole', d: 'De la terre sous les ongles, un voisin sur le dos, et des hectares jusqu’à l’horizon.', gh: 'Empire-Agricole', a: '#1f4d28', b: '#ffc928', i: '#ffffff'}
+  {k: 'agr', n: 'Agricole', d: 'De la terre sous les ongles, un voisin sur le dos, et des hectares jusqu’à l’horizon.', gh: 'Empire-Agricole', a: '#1f4d28', b: '#ffc928', i: '#ffffff'},
+  {k: 'piz', n: 'Pizza', d: 'Une boule de pâte, un four, une ville affamée. Au bout, il y a Naples.', gh: 'Empire-Pizza', a: '#075a8c', b: '#ffd05a', i: '#ffffff'}
 ];
-// le grand jeu, en tête de rayon : une seule vie, les neuf mondes dedans
-const MEG = {k: 'meg', n: 'Empire', d: 'Un seul jeu, une seule vie, dès seize ans : le grill, la rue, le micro, la nuit, la banque, la cage, le garage, la sape et la terre, mélangés mois après mois. Patron, ou salarié jusqu’au dernier étage.', a: '#a35c00', b: '#ffd23e', i: '#ffffff'}, RAIL = [MEG].concat(JEUX), nomJ = j => j.k === 'meg' ? 'Empire' : 'Empire ' + j.n;
+// le grand jeu, en tête de rayon : une seule vie, les dix mondes dedans
+const MEG = {k: 'meg', n: 'Empire', d: 'Un seul jeu, une seule vie, dès seize ans : le grill, la rue, le micro, la nuit, la banque, la cage, le garage, la sape, la terre et le four, mélangés mois après mois. Patron, ou salarié jusqu’au dernier étage.', a: '#a35c00', b: '#ffd23e', i: '#ffffff'}, RAIL = [MEG].concat(JEUX), nomJ = j => j.k === 'meg' ? 'Empire' : 'Empire ' + j.n;
 const J = k => RAIL.find(x => x.k === k), $ = q => document.querySelector(q), F8 = FAM8, es = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const url = j => j.k === 'meg' ? GH ? 'mega/' : 'jeux/mega.html' : GH ? '../' + j.gh + '/' : 'jeux/' + j.k + '.html';
 let SEL = 0, VUE = 'jeux', EN = null, CARDS = {}, NET = {db: null, id: null, st: 'off'};
@@ -92,14 +93,14 @@ function fiche() {
 }
 function choisir(i, sc) { SEL = Math.max(0, Math.min(RAIL.length - 1, i)); draw(); if (sc !== false) { const b = $('#rail').children[SEL]; $('#rail').scrollTo({left: b.offsetLeft - ($('#rail').clientWidth - b.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); } }
 function famille() {
-  const G = [['ban', 'ff', 'cla', 'mma'], ['pla', 'sap', 'mec', 'noc', 'agr']], tile = k => { const c = CARDS[k], j = J(k); return c ? `<button class="me" data-k="${k}" style="--a:${j.a};--b:${j.b}">${F8.pic(c, 64)}<b>${es(c.nm)}</b><span>${es(c.org || c.st || j.n)}</span></button>` : `<button class="me vide" data-k="${k}"><span class="ro"></span><b>À naître</b><span>dans ${es(j.n)}</span></button>`; };
+  const G = [['ban', 'ff', 'cla', 'mma'], ['pla', 'sap', 'mec', 'noc', 'agr', 'piz']], tile = k => { const c = CARDS[k], j = J(k); return c ? `<button class="me" data-k="${k}" style="--a:${j.a};--b:${j.b}">${F8.pic(c, 64)}<b>${es(c.nm)}</b><span>${es(c.org || c.st || j.n)}</span></button>` : `<button class="me vide" data-k="${k}"><span class="ro"></span><b>À naître</b><span>dans ${es(j.n)}</span></button>`; };
   const N = []; for (const j of JEUX) { const c = CARDS[j.k]; if (c) for (const n of c.news) { const x = FTX8.news[n.q]; N.push({at: n.at, c, x: (typeof x === 'object' ? x[j.k] : x).replace(/\{R\} \{n\}/g, c.nm).replace(/\{r\} \{n\}/g, c.nm).replace(/\{n\}/g, c.nm.split(' ')[0]).replace(/\{o\}/g, c.org || FTX8.jeux[j.k].m).replace(/\[([^\[\]\/]*)\/([^\[\]]*)\]/g, (_, p, q) => c.g === 'f' ? q : p)}); } } N.sort((a, b) => b.at - a.at);
-  $('#v-famille').innerHTML = `<h2>La famille</h2><p>Chaque partie est quelqu’un. Ils se croisent dans les neuf jeux, et ce qui arrive à l’un se sait chez les autres.</p><h3>Frères et sœurs</h3><div class="fg">${G[0].map(tile).join('')}</div><h3>Les cousins</h3><div class="fg">${G[1].map(tile).join('')}</div><h3>Les nouvelles</h3>${N.length ? `<ul class="nw">${N.slice(0, 12).map(n => `<li>${F8.pic(n.c, 40)}<div>${es(n.x)}<small>${quand(n.at)}</small></div></li>`).join('')}</ul>` : '<p>Rien à raconter pour l’instant. Joue quelques mois, ça va vite se savoir.</p>'}`;
+  $('#v-famille').innerHTML = `<h2>La famille</h2><p>Chaque partie est quelqu’un. Ils se croisent d’un jeu à l’autre, et ce qui arrive à l’un se sait chez les autres.</p><h3>Frères et sœurs</h3><div class="fg">${G[0].map(tile).join('')}</div><h3>Les cousins</h3><div class="fg">${G[1].map(tile).join('')}</div><h3>Les nouvelles</h3>${N.length ? `<ul class="nw">${N.slice(0, 12).map(n => `<li>${F8.pic(n.c, 40)}<div>${es(n.x)}<small>${quand(n.at)}</small></div></li>`).join('')}</ul>` : '<p>Rien à raconter pour l’instant. Joue quelques mois, ça va vite se savoir.</p>'}`;
   $('#v-famille').querySelectorAll('.me').forEach(b => { b.onclick = () => { VUE = 'jeux'; choisir(RAIL.findIndex(j => j.k === b.dataset.k)); }; });
 }
 
 // ---------- Déplacer toutes ses parties d'un coup (GitHub ⇄ Claude) ----------
-const MINE = /^empire-(bancaire|fastfood|bitume|platine|mma|sape|mecanique|nocturne|agricole)-/;
+const MINE = /^empire-(bancaire|fastfood|bitume|platine|mma|sape|mecanique|nocturne|agricole|pizza)-/;
 const toutes = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (MINE.test(k)) o[k] = localStorage.getItem(k); } return o; };
 async function copier() {
   const o = toutes(), n = JEUX.reduce((s, j) => s + F8.SLOTS[j.k].filter(k => o[k]).length, 0); if (!n) return toast('Aucune partie ici pour l’instant.'); const c = 'EMPIRE1:' + (zok ? 'z' + await zip(JSON.stringify(o)) : 'j' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))));
@@ -121,7 +122,7 @@ async function coller() {
   }
   load(); copies(); $('#code').value = ''; VUE = 'jeux'; draw(); toast(n + (n > 1 ? ' parties récupérées.' : ' partie récupérée.') + (full ? ' ' + full + ' sans place libre : supprime une partie et recolle.' : ''));
 }
-const quelJeu = o => !o || !o.name ? null : Array.isArray(o.par) && o.bet && o.sk && 'terre' in o.sk ? 'agr' : Array.isArray(o.clubs) && Array.isArray(o.trk) ? 'noc' : Array.isArray(o.parc) ? 'mec' : Array.isArray(o.lots) && Array.isArray(o.shops) ? 'sap' : o.trend && Array.isArray(o.art) && 'label' in o ? 'pla' : o.wld && Array.isArray(o.crew) && 'gymN' in o ? 'mma' : o.market ? 'ban' : o.gangs && o.law ? 'cla' : o.rivals && o.crime ? 'ff' : null;
+const quelJeu = o => !o || !o.name ? null : Array.isArray(o.menu) && Array.isArray(o.zones) && o.voie ? 'piz' : Array.isArray(o.par) && o.bet && o.sk && 'terre' in o.sk ? 'agr' : Array.isArray(o.clubs) && Array.isArray(o.trk) ? 'noc' : Array.isArray(o.parc) ? 'mec' : Array.isArray(o.lots) && Array.isArray(o.shops) ? 'sap' : o.trend && Array.isArray(o.art) && 'label' in o ? 'pla' : o.wld && Array.isArray(o.crew) && 'gymN' in o ? 'mma' : o.market ? 'ban' : o.gangs && o.law ? 'cla' : o.rivals && o.crime ? 'ff' : null;
 
 // ---------- Départ ----------
 $('#bk').onclick = quitter; document.querySelectorAll('nav button').forEach(b => { b.onclick = () => { VUE = b.dataset.v; load(); draw(); $('#qg').scrollTo(0, 0); if (VUE === 'jeux') choisir(SEL); }; });
