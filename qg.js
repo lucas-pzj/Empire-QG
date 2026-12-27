@@ -12,7 +12,7 @@ const JEUX = [
   {k: 'noc', n: 'Nocturne', d: 'Commence devant douze personnes, finis face à la mer avec cinq mille autres.', gh: 'Empire-Nocturne', a: '#2c1f8a', b: '#d6f02f', i: '#ffffff'}
 ];
 // le grand jeu, en tête de rayon : une seule vie, les huit mondes dedans
-const MEG = {k: 'meg', n: 'Empire', d: 'Un seul jeu, une seule vie, dès seize ans : le grill, la rue, le micro et la nuit, mélangés mois après mois.', a: '#a35c00', b: '#ffd23e', i: '#ffffff'}, RAIL = [MEG].concat(JEUX), nomJ = j => j.k === 'meg' ? 'Empire' : 'Empire ' + j.n;
+const MEG = {k: 'meg', n: 'Empire', d: 'Un seul jeu, une seule vie, dès seize ans : le grill, la rue, le micro, la nuit et la banque, mélangés mois après mois.', a: '#a35c00', b: '#ffd23e', i: '#ffffff'}, RAIL = [MEG].concat(JEUX), nomJ = j => j.k === 'meg' ? 'Empire' : 'Empire ' + j.n;
 const J = k => RAIL.find(x => x.k === k), $ = q => document.querySelector(q), F8 = FAM8, es = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const url = j => j.k === 'meg' ? GH ? 'mega/' : 'jeux/mega.html' : GH ? '../' + j.gh + '/' : 'jeux/' + j.k + '.html';
 let SEL = 0, VUE = 'jeux', EN = null, CARDS = {}, NET = {db: null, id: null, st: 'off'};
