@@ -1049,8 +1049,8 @@ function promNeed() {
   const O = isO(), P = O ? PRO[S.gr] : (() => { const n = armO().e.length - 1; if (S.gr >= n) return null; const i = Math.round(S.gr * 7 / Math.max(1, n - 1)); const q = PRE[Math.min(7, i)], r0 = armO().e[S.gr][1], r1 = armO().e[S.gr + 1][1]; return [q[0], r1 > r0 ? {2: 'equipe', 3: 'groupe', 4: 'section'}[r1] : null]; })(); if (!P) return null;
   const st = P[1] && !S.stgs[P[1]] ? P[1] : null, pl = O && S.gr >= 5 ? 14 + (S.gr - 5) * 11 : 0; return {to: rankL(null, S.tr, S.gr + 1), note: P[0], no: S.note >= P[0], stg: P[1] || null, so: !st, pol: pl, po: S.pol >= pl, ok: S.note >= P[0] && !st && S.pol >= pl && !S.arr};
 }
-// ce que l'armée demande, en plus des coups d'éclat
-const milWhy = () => { const n = promNeed(); return !n ? '' : !n.no ? `Il te faut ${n.note} de notation (tu as ${Math.round(S.note)})` : !n.so ? 'Il manque : ' + STG[n.stg].n.toLowerCase() : !n.po ? `Il te faut ${n.pol} au ministère (tu as ${Math.round(S.pol)})` : S.arr ? 'Pas pendant les arrêts' : S.stg ? 'Finis d’abord ton stage' : S.hop ? 'Pas depuis l’hôpital' : ''; };
+// ce que l'armée demande, en plus du mérite
+const milWhy = () => { const n = promNeed(); return !n ? '' : !n.so ? 'Il manque : ' + STG[n.stg].n.toLowerCase() : !n.po ? `Il te faut ${n.pol} au ministère (tu as ${Math.round(S.pol)})` : S.arr ? 'Pas pendant les arrêts' : S.stg ? 'Finis d’abord ton stage' : S.hop ? 'Pas depuis l’hôpital' : ''; };
 const MILM = {fr: 'Perrin', us: 'Walker', uk: 'Hughes', pt: 'Ferreira', es: 'Ortega', it: 'Rossi', de: 'Becker', be: 'Janssens', ma: 'Alaoui', dz: 'Benali', sn: 'Diop', tr: 'Yilmaz', br: 'Souza', ca: 'Tremblay', jp: 'Sato', kr: 'Park'};   // l'ancien de la compagnie
 function promote() {
   S.gr++; S.tg = 0; S.riv.f = clamp(S.riv.f + (S.gr > S.riv.gr || S.tr !== S.riv.tr ? 7 : 2)); logm('Nommé' + (S.g === 'f' ? 'e' : '') + ' ' + gradeN() + '.'); if (!isO() && S.gr === 1) ach('g1'); if (!isO() && role() >= 3) ach('sof'); if (isO()) { ach('off'); if (S.gr >= 2) ach('cap'); if (S.gr >= 5) ach('col'); if (S.gr >= 6) ach('gen'); if (S.gr >= 9) ach('top'); }
